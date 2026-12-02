@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(Monster.class)
 public class MonsterMixin {
     @Inject(method = "isPreventingPlayerRest", at = @At("HEAD"), cancellable = true)
-    private void bettersafebed263$injectIsPreventingPlayerRest(ServerLevel level, Player player, CallbackInfoReturnable<Boolean> cir) {
+    private void bettersafebed263$injectIsPreventingPlayerRest(Player player, CallbackInfoReturnable<Boolean> cir) {
         if (((Monster) (Object) this).getTarget() instanceof Player target) {
             if (target.equals(player)) {
                 cir.setReturnValue(true);
